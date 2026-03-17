@@ -1,4 +1,6 @@
 package equipment;
+
+import core.BaseSoldier;
 import core.Soldier;
 
 public abstract class EquipmentDecorator implements Soldier {
@@ -23,5 +25,27 @@ public abstract class EquipmentDecorator implements Soldier {
     @Override
     public String describe() {
         return wrapped.describe();
+    }
+
+    public Soldier getWrapped() {
+        return wrapped;
+    }
+
+    public abstract String equipmentType();
+
+    @Override
+    public Soldier addEquipment(String equipmentType) {
+        return BaseSoldier.equipWith(this, equipmentType);
+    }
+
+    @Override
+    public void accept(visitor.SoldierVisitor visitor) {
+        visitor.visit(this);
+        wrapped.accept(visitor);
+    }
+
+    @Override
+    public boolean isBaseSoldier() {
+        return false;
     }
 }
